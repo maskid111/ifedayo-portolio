@@ -1,13 +1,13 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { builtInProjects } from '../src/app/project-catalog.js';
-import {developerProjects,projectTrack} from '../src/app/developer-catalog.js';
+import {clientProjects,developerProjects,projectTrack} from '../src/app/developer-catalog.js';
 
 const root = process.cwd();
 
-const projects = builtInProjects.map(project=>({...project,...developerProjects.find(item=>item.id===project.id)})).filter(project=>projectTrack(project)==='web2').map(project => ({
+const projects = [...builtInProjects.map(project=>({...project,...developerProjects.find(item=>item.id===project.id)})),...clientProjects].filter(project=>projectTrack(project)==='web2').map(project => ({
  slug:project.id, name:project.name, url:project.liveUrl, type:project.category,
- summary:project.description, tone:project.tone,
+ summary:project.description, tone:project.tone, preview:project.previewPath,
 }));
 
 function card(project, index, mode) {
@@ -23,7 +23,7 @@ function card(project, index, mode) {
 <div class="thumbnail">
 <a href="${project.url}" target="_blank" rel="noopener noreferrer" aria-label="Open ${project.name}">
 <div class="ifedayo-project-thumb ifedayo-tone-${project.tone}">
-<img class="ifedayo-project-preview" src="/assets/project-previews/${project.slug}.png" alt="${project.name} website preview" loading="lazy"/>
+<img class="ifedayo-project-preview" src="${project.preview}" alt="${project.name} website preview" loading="lazy"/>
 <div class="ifedayo-project-overlay">
 <span>${label}</span>
 <strong>${project.name}</strong>

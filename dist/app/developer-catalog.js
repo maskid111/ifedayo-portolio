@@ -12,6 +12,14 @@ export const developerProjects=[
  {id:'teamzadore',name:'Teamzadore',track:'web2',liveUrl:'https://teamzadore.com.ng/',aliases:['https://deftgfx.github.io/Teamz-Adore/'],codeUrl:'https://github.com/deftgfx/Teamz-Adore',stack:['HTML','JavaScript']},
 ];
 
+// Client websites added after the original imports. Existing portfolios receive them
+// once through client-migration.js; the static Projects page lists them directly.
+export const CLIENT_MARKER_ID='client-projects-import-v1';
+export const clientProjects=[
+ {id:'akizglobal',name:'Akiz Global Services',track:'web2',category:'Corporate Website',description:'A company website for an indigenous Nigerian oil and gas services firm, with service pages, quote requests, and WhatsApp enquiries.',liveUrl:'https://www.akizglobal.com/',aliases:['https://akizglobal.com/'],previewPath:'/assets/project-previews/akizglobal.jpg',status:'completed',order:12,featured:false,published:true,tone:'blue'},
+ {id:'phytostemcellhealth',name:'Phytoscience Nigeria',track:'web2',category:'Ecommerce Website',description:'A mobile-first wellness and skincare store where customers compare packages, build a cart, and send their order through WhatsApp.',liveUrl:'https://www.phytostemcellhealth.com.ng/',aliases:['https://phytostemcellhealth.com.ng/'],previewPath:'/assets/project-previews/phytostemcellhealth.jpg',status:'completed',order:13,featured:false,published:true,tone:'green'},
+];
+
 export const currentBuild={name:'Consensus Hire',status:'In development',ecosystem:'GenLayer',description:'An AI validator consensus product for job matching, candidate evaluation, and hiring recommendations.'};
 
 export function normalizeProjectUrl(value){try{const u=new URL(value);u.hash='';return u.href.replace(/\/$/,'').toLowerCase();}catch{return '';}}
@@ -21,4 +29,4 @@ export function projectTrack(project){
  const known=developerProjects.find(item=>item.track==='web3'&&(item.id===project.id||normalizeProjectUrl(item.liveUrl)===url));
  return known || /blockchain|web3|onchain|decentraliz|smart contract/i.test(project.category||project.type||'') ? 'web3':'web2';
 }
-export function isCatalogMetadata(project){return project.kind==='catalog-migration'||['portfolio-catalog-migration-v1',DEVELOPER_MARKER_ID].includes(project.id);}
+export function isCatalogMetadata(project){return project.kind==='catalog-migration'||['portfolio-catalog-migration-v1',DEVELOPER_MARKER_ID,CLIENT_MARKER_ID].includes(project.id);}

@@ -11,8 +11,17 @@
  .rbt-portfolio-replace-area>p,.project-archive-wrapper .row.row--25>p,[data-web3-projects]>p,[data-home-web3]>p{grid-column:1/-1}
  .rn-portfolio.ifedayo-project-card{padding:11px!important;border-radius:10px!important;height:100%;margin:0!important}.ifedayo-project-card .inner{padding:0!important;min-width:0}.ifedayo-project-card .content{padding:12px 0 0!important}
  .ifedayo-project-card .ifedayo-project-thumb{min-height:0!important;height:auto!important;aspect-ratio:16/10;border-radius:6px}.ifedayo-project-card .ifedayo-project-preview{position:absolute;inset:0;height:100%!important;min-height:0!important;width:100%;object-fit:cover}
- .ifedayo-project-card .ifedayo-project-overlay{padding:10px}.ifedayo-project-card .ifedayo-project-thumb span{top:8px;left:10px;font-size:10px}.ifedayo-project-card .ifedayo-project-thumb strong{font-size:19px;line-height:1.12;overflow-wrap:anywhere}.ifedayo-project-card .ifedayo-project-thumb small{font-size:8px;margin-top:5px;line-height:1.4}
+ .ifedayo-project-card .ifedayo-project-overlay{padding:10px}.ifedayo-project-card .ifedayo-project-thumb span{top:8px;left:10px;font-size:10px}.ifedayo-project-card .ifedayo-project-thumb strong{font-size:clamp(13px,4.2vw,19px);line-height:1.12;overflow-wrap:anywhere}.ifedayo-project-card .ifedayo-project-thumb small{font-size:8px;margin-top:5px;line-height:1.4}
  .ifedayo-project-card .category-info{margin-bottom:7px!important;flex-wrap:wrap;gap:4px}.ifedayo-project-card .category-list span{font-size:10px!important;line-height:1.5}.ifedayo-project-card .title{font-size:16px!important;line-height:1.35!important;margin:0!important;overflow-wrap:anywhere}.ifedayo-project-card .title a{font-size:inherit!important}.ifedayo-project-card .title i{font-size:12px!important}.ifedayo-project-card .preview-type{font-size:12px;right:16px;top:13px}
  .ifedayo-project-summary{font-size:12px!important;line-height:1.6!important;margin-top:9px!important;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}.ifedayo-project-card .project-tech-stack{gap:4px;margin:10px 0}.ifedayo-project-card .project-tech-stack>span{font-size:9px;padding:3px 5px}.ifedayo-project-card .project-source-link{font-size:11px;min-height:32px}
  .capability-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.capability-grid h3{font-size:17px}.capability-grid p{font-size:12px}
+}
+
+/* The theme's negative row gutters assume 50px card margins. Smaller screens use less,
+   which pulled the Projects cards up over the "Featured Work" heading. */
+@media(max-width:991px){
+ .portfolio-style-three .inbio-post-wrapper,.portfolio-style-three .project-archive-wrapper{margin-top:0!important}
+}
+@media(max-width:767px){
+ .portfolio-style-three .project-archive-wrapper,.rbt-portfolio-replace-area{padding-top:18px}
 }

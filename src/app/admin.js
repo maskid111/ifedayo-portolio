@@ -2,6 +2,7 @@ import {startCreatorAdmin} from './creator-admin.js';
 import { migrateBuiltInProjects } from './project-migration.js';
 import { migrateDeveloperProjects } from './developer-migration.js';
 import { migrateWeb3Selection } from './web3-selection-migration.js';
+import { migrateClientProjects } from './client-migration.js';
 import {projectTrack} from './developer-catalog.js';
 import {filterMessages,messageSiteLabel} from './message-utils.js';
 const $ = selector => document.querySelector(selector);
@@ -132,10 +133,11 @@ async function startWorkspace(user) {
   const count = await migrateBuiltInProjects(firebase, user);
   const developerCount=await migrateDeveloperProjects(firebase,user);
   const selectionCount=await migrateWeb3Selection(firebase,user);
+  const clientCount=await migrateClientProjects(firebase,user);
   if (activeUser !== user) return;
   status.hidden = true;
   $('#addProjectBtn').disabled = false;
-  if(count||developerCount||selectionCount) notify('Your Web2 and Web3 projects are ready to manage.');
+  if(count||developerCount||selectionCount||clientCount) notify('Your Web2 and Web3 projects are ready to manage.');
  } catch(error) {
   if (activeUser !== user) return;
   $('#catalogStatusText').textContent = 'Your existing projects could not be imported. ' + errorMessage(error);
