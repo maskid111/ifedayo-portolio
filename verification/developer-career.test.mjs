@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {migrateDeveloperProjects} from '../src/app/developer-migration.js';
 import {migrateWeb3Selection} from '../src/app/web3-selection-migration.js';
-import {developerProjects,DEVELOPER_MARKER_ID,projectTrack} from '../src/app/developer-catalog.js';
+import {migrateClientProjects} from '../src/app/client-migration.js';
+import {clientProjects,developerProjects,DEVELOPER_MARKER_ID,projectTrack} from '../src/app/developer-catalog.js';
 import {builtInProjects,catalogState} from '../src/app/project-catalog.js';
 const user={email:'admin@example.test'};
 function fixture(initial=builtInProjects){
@@ -71,4 +72,16 @@ test('requested missing Web3 projects import once and stay deleted afterward',as
  records.delete('trustescrow');
  assert.equal(await migrateWeb3Selection(firebase,user),0);
  assert.equal(records.has('trustescrow'),false);
+});
+test('client websites import once with previews, and stay deleted afterwards',async()=>{
+ const {records,firebase}=fixture();assert.equal(await migrateClientProjects(firebase,user),2);
+ for(const project of clientProjects){assert.equal(projectTrack(records.get(project.id)),'web2');await readFile(new URL('../dist'+project.previewPath,import.meta.url));}
+ assert.equal(catalogState([...records].map(([id,data])=>({...data,id}))).projects.length,builtInProjects.length+2);
+ records.delete('akizglobal');assert.equal(await migrateClientProjects(firebase,user),0);assert.equal(records.has('akizglobal'),false);
+});
+test('client websites already added by hand are not duplicated',async()=>{
+ const existing={id:'mine',name:'My Akiz',liveUrl:'https://akizglobal.com',order:3};
+ const {records,firebase}=fixture([existing]);assert.equal(await migrateClientProjects(firebase,user),1);
+ assert.deepEqual(records.get('mine'),existing);assert.equal(records.has('akizglobal'),false);
+ await assert.rejects(migrateClientProjects({...firebase,isAdmin:()=>false},user),/Administrator/);
 });
